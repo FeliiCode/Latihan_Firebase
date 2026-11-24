@@ -27,7 +27,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Firebase Auth Simple',
-       navigatorKey: navigatorKey,
+      navigatorKey: navigatorKey,
       theme: ThemeData(
         primarySwatch: Colors.blue,
       ),
@@ -152,6 +152,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     child: const Text('Login'),
                   ),
+
           ],
         ),
       ),
@@ -182,7 +183,7 @@ class UserInfoScreen extends StatelessWidget {
           )
         ],
       ),
-      body: Center(
+      body: SingleChildScrollView(           
         child: Padding(
           padding: const EdgeInsets.all(24.0),
           child: Column(
@@ -211,7 +212,10 @@ class UserInfoScreen extends StatelessWidget {
                       Text('Email Terverifikasi: ${user.emailVerified ? "Ya" : "Tidak"}'),
                       const SizedBox(height: 8),
                       Text('Terakhir Login: ${user.metadata.lastSignInTime.toString()}'),
+                    const SizedBox(height: 16),     // <-- BARU
+                    const FcmTokenCard(),           // <-- BARU
                     ],
+
                   ),
                 ),
               ),
