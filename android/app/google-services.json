@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "491040699110",
+    "project_id": "mobileapp-14293",
+    "storage_bucket": "mobileapp-14293.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:491040699110:android:edd2996b7735bd5d858127",
+        "android_client_info": {
+          "package_name": "com.Felissa"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "491040699110-ls383pd622n2cpk6o1vq96ohetsu74ni.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB0Nn7Two4WXrk5JUF-tz9n_LqPo7uQG6I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "491040699110-ls383pd622n2cpk6o1vq96ohetsu74ni.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:491040699110:android:fb9010c3bc657756858127",
+        "android_client_info": {
+          "package_name": "com.example.latihan_firebase"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "491040699110-ls383pd622n2cpk6o1vq96ohetsu74ni.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB0Nn7Two4WXrk5JUF-tz9n_LqPo7uQG6I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "491040699110-ls383pd622n2cpk6o1vq96ohetsu74ni.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
