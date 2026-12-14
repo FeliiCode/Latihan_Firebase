@@ -17,7 +17,7 @@ class UserProfile {
   final String? photoUrl;
   final String role;
   final DateTime? lastLoginAt;
- 
+
   const UserProfile({
     required this.id,
     required this.email,
@@ -31,6 +31,7 @@ class UserProfile {
     this.lastLoginAt,
   });
 
+  /// JSON (Map) → objek Dart
   factory UserProfile.fromJson(Map<String, dynamic> json) {
     return UserProfile(
       id: json['id'] as int,
@@ -47,12 +48,9 @@ class UserProfile {
           : DateTime.parse(json['last_login_at'] as String),
     );
   }
- 
+
   /// Profil dianggap lengkap jika NIM & prodi sudah diisi.
   bool get isComplete => nim != null && prodi != null;
- 
+
   String get displayName => name ?? email;
 }
-
- 
-  /// JSON (Map) → objek Dart
