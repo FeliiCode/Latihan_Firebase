@@ -4,7 +4,9 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:latihan_firebase/firebase_options.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:latihan_firebase/notification_service.dart';
-import 'package:latihan_firebase/fcm_token.dart';
+import 'package:latihan_firebase/screens/dashboard_screen.dart';
+// Jika FcmTokenCard masih dipakai, pastikan file ini di-import:
+// import 'package:latihan_firebase/fcm_token.dart';
 
 // Key navigator untuk routing notifikasi
 final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
@@ -38,6 +40,7 @@ class MyApp extends StatelessWidget {
 /// Widget penyaring untuk menentukan halaman mana yang dirender
 class AuthWrapper extends StatelessWidget {
   const AuthWrapper({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<User?>(
@@ -49,9 +52,13 @@ class AuthWrapper extends StatelessWidget {
             body: Center(child: CircularProgressIndicator()),
           );
         }
-        // Jika terdapat data user (sudah login), tampilkan halaman info
+        // Jika terdapat data user (sudah login), tampilkan DashboardScreen
         if (snapshot.hasData) {
-          return UserInfoScreen(user: snapshot.data!);
+          // [Materi 9] Dashboard baru yang terhubung ke backend API
+          return DashboardScreen(
+            key: ValueKey(snapshot.data!.uid), // ganti akun → layar baru
+            user: snapshot.data!,
+          );
         }
         // Jika tidak ada data user, tampilkan halaman login
         return const LoginScreen();
@@ -172,83 +179,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       child: const Text('Login'),
                     ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Halaman Informasi User
-class UserInfoScreen extends StatelessWidget {
-  final User user;
-
-  const UserInfoScreen({Key? key, required this.user}) : super(key: key);
-
-  Future<void> _logout() async {
-    await FirebaseAuth.instance.signOut();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Dashboard User'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: _logout,
-            tooltip: 'Logout',
-          ),
-        ],
-      ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              // Foto profil lokal dari folder asset
-              const CircleAvatar(
-                radius: 60,
-                backgroundImage: AssetImage('asset/fotosya.jpeg'),
-                backgroundColor: Colors.blue,
-              ),
-              const SizedBox(height: 24),
-              const Text(
-                'Login Berhasil!',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 16),
-              Card(
-                elevation: 4,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'UID: ${user.uid}',
-                        style: const TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(height: 8),
-                      Text('Email: ${user.email ?? "Tidak ada email"}'),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Email Terverifikasi: ${user.emailVerified ? "Ya" : "Tidak"}',
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Terakhir Login: ${user.metadata.lastSignInTime.toString()}',
-                      ),
-                      const SizedBox(height: 16),
-                      const FcmTokenCard(), // Token card dari file fcm_token.dart
-                    ],
-                  ),
-                ),
-              ),
             ],
           ),
         ),
